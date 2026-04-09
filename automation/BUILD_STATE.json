@@ -1,0 +1,49 @@
+{
+  "project_name": "workflow_intel",
+  "current_phase": "workflow_graph_v0",
+  "current_batch": "done",
+  "status": "paused",
+  "completed_phases": [
+    "scaffold",
+    "recorder_v0",
+    "interpreter_v0",
+    "discovery_v0a",
+    "discovery_v0b",
+    "workflow_graph_v0"
+  ],
+  "pending_phases": [
+    "test_generator_v0",
+    "executor_validator_v0"
+  ],
+  "last_completed_step": "Workflow Graph v0 implemented and tests passing",
+  "next_goal": "Generate TestCase artifacts from WorkflowGraph paths",
+  "last_test_command": "python3 -m pytest -m \"not integration\"",
+  "last_test_result": "91 passed",
+  "last_boundary_command": "python3 scripts/check_import_boundaries.py",
+  "last_boundary_result": "OK - scanned 74 files, no violations",
+  "repo_root": ".",
+  "artifacts": {
+    "raw_traces_dir": "workflow-intel-project/raw_traces",
+    "semantic_actions_dir": "workflow-intel-project/semantic_actions",
+    "rebound_actions_dir": "workflow-intel-project/semantic_actions_rebound",
+    "interpretations_dir": "workflow-intel-project/interpretations",
+    "domain_models_dir": "workflow-intel-project/domain_models",
+    "ambiguities_dir": "workflow-intel-project/ambiguities",
+    "rebinds_dir": "workflow-intel-project/rebinds",
+    "workflow_graphs_dir": "workflow-intel-project/workflow_graphs"
+  },
+  "constraints": {
+    "validator_must_not_use_llm": true,
+    "schemas_are_dependency_light": true,
+    "registry_is_only_deserialization_boundary": true,
+    "deterministic_ids_required": true
+  },
+  "resume_instructions": [
+    "Read BUILD_STATE.json first",
+    "Read NEXT_PROMPT.md second",
+    "Inspect repo status and latest files before changing anything",
+    "Run tests after each batch",
+    "Update BUILD_STATE.json after each batch"
+  ],
+  "updated_at": "2026-04-08T20:30:00Z"
+}

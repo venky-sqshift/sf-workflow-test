@@ -1,0 +1,71 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "workflow-intel"
+version = "0.6.1"
+description = "Semantic workflow recording and validation for enterprise web applications"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary" }
+authors = [{ name = "Workflow Intel Team" }]
+
+dependencies = [
+    "pydantic>=2.7,<3",
+    "typer>=0.12,<1",
+    "rich>=13.7,<14",
+    "playwright>=1.45,<2",
+    "jinja2>=3.1,<4",
+    "python-ulid>=2.2,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2",
+    "pytest-cov>=5.0",
+    "ruff>=0.5",
+    "mypy>=1.10",
+    "types-jinja2",
+]
+llm-anthropic = [
+    "anthropic>=0.34",
+]
+
+[project.scripts]
+workflow-intel = "workflow_intel.cli.main:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/workflow_intel"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --strict-config"
+markers = [
+    "smoke: fast smoke tests run on every commit",
+    "integration: requires Playwright browsers installed",
+    "boundaries: import-graph guard tests",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "RUF"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+disallow_untyped_decorators = false
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["playwright.*"]
+ignore_missing_imports = true
